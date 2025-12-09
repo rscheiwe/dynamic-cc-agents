@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  agent-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LOG_LEVEL=INFO
+    volumes:
+      # Mount for agent working directory (optional, for file operations)
+      - agent-workdir:/app/workdir
+      # Mount for custom skills (optional)
+      - ./custom-skills:/app/custom-skills:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+
+volumes:
+  agent-workdir:
+
+# Example with Redis for session storage (production)
+# services:
+#   agent-api:
+#     ...
+#     depends_on:
+#       - redis
+#   
+#   redis:
+#     image: redis:7-alpine
+#     volumes:
+#       - redis-data:/data
+#     restart: unless-stopped
+#
+# volumes:
+#   redis-data:

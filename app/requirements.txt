@@ -1,0 +1,23 @@
+# Core dependencies
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.5.0
+
+# Claude Agent SDK
+claude-agent-sdk>=0.1.0
+
+# SSE for streaming
+sse-starlette>=1.8.0
+
+# HTTP client for tools
+httpx>=0.25.0
+
+# YAML parsing for skill files
+pyyaml>=6.0
+
+# Async support
+anyio>=4.0.0
+
+# Optional: for production
+# gunicorn>=21.0.0
+# python-multipart>=0.0.6

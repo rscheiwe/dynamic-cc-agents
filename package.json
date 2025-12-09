@@ -1,0 +1,16 @@
+{
+  "name": "dynamic-agent-framework",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Dynamic Claude Agent Framework - FastAPI backend + React frontend",
+  "scripts": {
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build",
+    "frontend:install": "cd frontend && npm install",
+    "backend:dev": "uvicorn app.api:app --reload",
+    "dev": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
